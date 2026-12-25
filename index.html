@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Audora — discover independent music, preview 10 seconds free, then buy tracks or join monthly.">
+<title>Audora — Own the music you love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="logo">A</span> Audora</a>
+    <nav>
+      <a class="nav active" href="#discover">Discover</a>
+      <a class="nav" href="#library">My Library</a>
+      <a class="nav" href="#membership">Membership</a>
+    </nav>
+    <div class="sidebar-foot">
+      <p>Music you can own.<br>Licensed & independent.</p>
+      <button class="upgrade" onclick="document.getElementById('membership').scrollIntoView({behavior:'smooth'})">Go Premium</button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div class="search-wrap">
+        <input id="search" placeholder="Search tracks or artists..." aria-label="Search">
+      </div>
+      <button class="auth-btn" id="auth-open">Sign in</button>
+    </header>
+
+    <section class="hero" id="discover">
+      <div class="hero-text">
+        <span class="eyebrow">Independent music · Licensed downloads</span>
+        <h1>Listen for 10 seconds.<br>Own what you love.</h1>
+        <p>Preview any track free. Then buy individual songs or join monthly for unlimited downloads.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#tracks">Browse tracks</a>
+          <a class="btn ghost" href="#membership">See membership</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tracks">
+      <div class="section-head">
+        <h2>Featured tracks</h2>
+        <span class="note">All tracks are licensed for download</span>
+      </div>
+      <div class="grid" id="catalog">
+        <!-- Tracks will be rendered by JS -->
+      </div>
+    </section>
+
+    <section class="section membership" id="membership">
+      <div class="membership-grid">
+        <div>
+          <span class="eyebrow">Simple pricing</span>
+          <h2>Buy tracks or go monthly</h2>
+          <p>One-time purchases for the songs you want to keep forever, or a monthly membership for unlimited downloads.</p>
+        </div>
+        <div class="plans">
+          <div class="plan">
+            <h3>Single track</h3>
+            <div class="price">$1.49</div>
+            <ul>
+              <li>One full download</li>
+              <li>High quality audio</li>
+              <li>Yours forever</li>
+            </ul>
+          </div>
+          <div class="plan featured">
+            <div class="badge">Best value</div>
+            <h3>Monthly</h3>
+            <div class="price">$6.99 <small>/ month</small></div>
+            <ul>
+              <li>Unlimited downloads</li>
+              <li>New tracks included</li>
+              <li>Cancel anytime</li>
+            </ul>
+            <button class="btn primary full" id="subscribe">Start membership</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Audora</span>
+      <div>
+        <a href="#">Licensing</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- Auth Modal -->
+<div class="modal hidden" id="auth-modal">
+  <div class="modal-box">
+    <button class="close" id="auth-close">×</button>
+    <h2 id="auth-title">Welcome to Audora</h2>
+    <p id="auth-sub">Sign in to buy and download tracks.</p>
+    <form id="auth-form">
+      <label>Email</label>
+      <input type="email" id="email" required placeholder="you@example.com">
+      <label>Password</label>
+      <input type="password" id="password" required minlength="6" placeholder="At least 6 characters">
+      <button class="btn primary full" type="submit" id="auth-submit">Sign in</button>
+    </form>
+    <p class="switch">Don't have an account? <button type="button" id="toggle-mode">Create account</button></p>
+    <p id="auth-msg"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
